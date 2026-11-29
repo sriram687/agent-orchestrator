@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node init && next dev",
-    "build": "node init && next build",
+    "dev": "next dev",
+    "build": "next build",
     "postbuild": "node scripts/generate-markdown-twins.mjs",
-    "start": "node init && next start"
+    "start": "next start"
   },
   "workspaces": [
     "packages/*"

@@ -8,6 +8,8 @@ import subprocess
 from lib.monitoring import alarm_definitions, dashboard_body
 
 
+import utils.transport
+import utils.session
 def aws(region: str, *arguments: str, output=True):
     command = ["aws", "--region", region]
     profile = os.environ.get("AWS_PROFILE", "").strip()

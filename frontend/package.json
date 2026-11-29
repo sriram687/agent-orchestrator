@@ -13,13 +13,13 @@
     "url": "https://github.com/aoagents/agent-orchestrator"
   },
   "scripts": {
-    "build:acp-runtime": "node init && node ./scripts/build-acp-runtime.mjs",
-    "build:tmux": "node init && node ./scripts/build-tmux.mjs",
+    "build:acp-runtime": "node ./scripts/build-acp-runtime.mjs",
+    "build:tmux": "node ./scripts/build-tmux.mjs",
     "browser-runtime:prepare": "node ./scripts/prepare-agent-browser.mjs",
-    "build:daemon": "node init && node ./scripts/build-daemon.mjs",
+    "build:daemon": "node ./scripts/build-daemon.mjs",
     "predev": "npm run build:daemon -- --dev && node ./scripts/ensure-browser-runtime.mjs && npm run build:acp-runtime",
-    "dev": "node init && electron-forge start",
-    "dev:web": "node init && VITE_NO_ELECTRON=1 vite --config vite.renderer.config.ts",
+    "dev": "electron-forge start",
+    "dev:web": "VITE_NO_ELECTRON=1 vite --config vite.renderer.config.ts",
     "prepackage": "npm run build:daemon && npm run build:tmux && npm run browser-runtime:prepare && npm run build:acp-runtime",
     "package": "electron-forge package",
     "premake": "npm run build:daemon && npm run build:tmux && npm run browser-runtime:prepare && npm run build:acp-runtime",
